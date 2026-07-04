@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CompanyIntel AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">CI</div>
+        <div>
+          <strong>CompanyIntel</strong>
+          <span>AI company research</span>
+        </div>
+      </div>
+
+      <button class="primary-nav" id="newChatBtn">New Research</button>
+
+      <nav class="side-nav" aria-label="Primary">
+        <button class="nav-item active" data-panel="chatPanel">Research Chat</button>
+        <button class="nav-item" data-panel="apiConfig">API Settings</button>
+        <button class="nav-item" data-panel="discordConfig">Discord Settings</button>
+        <button class="nav-item" data-panel="settingsPanel">Preferences</button>
+      </nav>
+
+      <div class="sidebar-note">
+        <span>Supported input</span>
+        <p>Company names like Tesla or Microsoft, and website URLs like https://stripe.com.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menuBtn" aria-label="Open menu">Menu</button>
+        <div class="status-pill"><span></span> Serper + Crawler + OpenRouter + PDF</div>
+        <button class="ghost-button" id="downloadJsonBtn" disabled>Download JSON</button>
+      </header>
+
+      <section id="chatPanel" class="panel active chat-layout">
+        <div class="chat-hero">
+          <p class="eyebrow">AI-powered company research</p>
+          <h1>Research any company from a name or website URL.</h1>
+          <p>Find the official site, crawl important pages, enrich with public search data, generate pain points, competitors, and a downloadable report.</p>
+        </div>
+
+        <div class="chat-window" id="chatWindow">
+          <article class="message assistant-message">
+            <div class="avatar">AI</div>
+            <div class="bubble">
+              <strong>What company should I research?</strong>
+              <p>Enter a company name such as Microsoft, Tesla, Stripe, or a website URL such as https://stripe.com.</p>
+            </div>
+          </article>
+        </div>
+
+        <section class="progress-card hidden" id="progressCard">
+          <div class="progress-header">
+            <div>
+              <p class="eyebrow">Research workflow</p>
+              <h2 id="progressTitle">Starting research</h2>
+            </div>
+            <span id="progressPercent">0%</span>
+          </div>
+          <div class="progress-track"><div id="progressBar"></div></div>
+          <div class="steps" id="steps"></div>
+        </section>
+
+        <form class="composer" id="researchForm">
+          <input id="companyInput" type="text" autocomplete="off" placeholder="Ask: Tesla, Microsoft, Stripe, https://tesla.com">
+          <button class="research-button" type="submit">Research</button>
+        </form>
+
+        <div class="chips" id="exampleChips">
+          <button type="button">Microsoft</button>
+          <button type="button">Tesla</button>
+          <button type="button">Stripe</button>
+          <button type="button">https://stripe.com</button>
+        </div>
+      </section>
+
+      <section id="apiConfig" class="panel settings-layout">
+        <div class="panel-heading">
+          <p class="eyebrow">Configuration</p>
+          <h2>API Settings</h2>
+          <p>Saved values are written to the project root .env file by the backend.</p>
+        </div>
+        <form class="settings-card" id="apiConfigForm">
+          <label>OpenRouter API Key<input type="password" name="openRouterApiKey" placeholder="sk-or-v1-..."></label>
+          <label>Serper API Key<input type="password" name="serperApiKey" placeholder="Serper key"></label>
+          <label>OpenRouter Model
+            <input name="aiModel" list="modelOptions" value="nvidia/nemotron-3-ultra-550b-a55b:free" placeholder="Paste any OpenRouter model id">
+            <datalist id="modelOptions">
+              <option value="nvidia/nemotron-3-ultra-550b-a55b:free"></option>
+              <option value="anthropic/claude-sonnet-4.5"></option>
+              <option value="openai/gpt-4.1"></option>
+              <option value="google/gemini-2.5-pro"></option>
+            </datalist>
+          </label>
+          <button class="research-button" type="submit">Save Configuration</button>
+        </form>
+      </section>
+
+      <section id="discordConfig" class="panel settings-layout">
+        <div class="panel-heading">
+          <p class="eyebrow">Bonus integration</p>
+          <h2>Discord Settings</h2>
+          <p>After a report is generated, the PDF and applicant details can be sent automatically.</p>
+        </div>
+        <form class="settings-card" id="discordConfigForm">
+          <label>Discord Bot Token<input type="password" name="discordBotToken" placeholder="Bot token"></label>
+          <label>Discord Channel ID<input type="text" name="discordChannelId" placeholder="Channel ID"></label>
+          <label>Applicant Name<input type="text" name="applicantName" placeholder="Your name"></label>
+          <label>Applicant Email Address<input type="email" name="applicantEmail" placeholder="you@example.com"></label>
+          <div class="button-row">
+            <button class="ghost-button" type="button" id="testDiscordBtn">Test Connection</button>
+            <button class="research-button" type="submit">Save Configuration</button>
+          </div>
+          <p id="discordStatus" class="connection-status">Not tested</p>
+        </form>
+      </section>
+
+      <section id="settingsPanel" class="panel settings-layout">
+        <div class="panel-heading">
+          <p class="eyebrow">Preferences</p>
+          <h2>Preferences</h2>
+        </div>
+        <form class="settings-card" id="settingsForm">
+          <label>Theme
+            <select name="theme">
+              <option value="dark">Dark Mode</option>
+              <option value="light">Light Mode</option>
+              <option value="system">System Theme</option>
+            </select>
+          </label>
+          <label class="toggle"><input type="checkbox" name="animations" checked><span>Animations</span></label>
+          <label class="toggle"><input type="checkbox" name="autoDownload"><span>Auto Download PDF</span></label>
+          <button class="research-button" type="submit">Save Preferences</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast-stack" id="toastStack"></div>
+  <script src="script.js"></script>
+</body>
+</html>

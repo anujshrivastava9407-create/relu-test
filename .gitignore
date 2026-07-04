@@ -1,0 +1,6 @@
+node_modules/
+.env
+backend/config/config.store.json
+backend/history/*.json
+backend/pdf/*.pdf
+*.log
